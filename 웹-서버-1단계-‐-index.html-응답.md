@@ -1,4 +1,4 @@
-## HTTP 헤더 분석
+## HTTP header 분석
 
 ### http://localhost:8080/index.html 연결 요청하면 오는 헤더
 
@@ -6,43 +6,56 @@
 
 GET / HTTP/1.1  - 요청 내용
 
-<br>
-
 #### header line :
 
-**Host**: localhost:8080 - 요청이 향하는 도메인과 포트 번호
+**Host**: localhost:8080 
+- 요청이 향하는 도메인과 포트 번호
 
-**Connection**: keep-alive - 연결을 끊지 않고 계속 유지할지 여부
+**Connection**: keep-alive 
+- 연결을 끊지 않고 계속 유지할지 여부
 
-**sec-ch-ua**: "Google Chrome";v="135", "Not-A.Brand";v="8", "Chromium";v="135" - User-Agent Client Hints 중 하나, 어떤 브라우저를 사용하는지 세밀하게 전달, 보안 최적화를 위한 브라우저 정보 전달
+**sec-ch-ua**: "Google Chrome";v="135", "Not-A.Brand";v="8", "Chromium";v="135" 
+- User-Agent Client Hints 중 하나, 어떤 브라우저를 사용하는지 세밀하게 전달, 보안 최적화를 위한 브라우저 정보 전달
 
-**sec-ch-ua-mobile**: ?0 - 모바일 브라우저인지(?0 는 모바일 아니고 데스크탑)
+**sec-ch-ua-mobile**: ?0 
+- 모바일 브라우저인지(?0 는 모바일 아니고 데스크탑)
 
-**sec-ch-ua-platform**: "macOS" - 운영체제 정보
+**sec-ch-ua-platform**: "macOS" 
+- 운영체제 정보
 
-**Upgrade-Insecure-Requests**: 1 - "HTTP -> HTTPS 로 업그레이드 원함", 보안 연결을 선호한다는 클라이언트의 요청
+**Upgrade-Insecure-Requests**: 1 
+- "HTTP -> HTTPS 로 업그레이드 원함", 보안 연결을 선호한다는 클라이언트의 요청
 
-**User-Agent**: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 - 전통적인 브라우저 정보(브라우저 종류, OS 등), 서버가 브라우저별로 다르게 응답할 수 있게 한다
+**User-Agent**: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36 
+- 전통적인 브라우저 정보(브라우저 종류, OS 등), 서버가 브라우저별로 다르게 응답할 수 있게 한다
 
-**Accept**: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7 - 클라이언트가 받아들일 수 있는 콘텐츠 종류, 서버는 여기 있는 타입 중 하나로 응답해야 한다, */*는 아무 형식이나 가능하다는 뜻
+**Accept**: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7 
+- 클라이언트가 받아들일 수 있는 콘텐츠 종류, 서버는 여기 있는 타입 중 하나로 응답해야 한다, */*는 아무 형식이나 가능하다는 뜻
 
-**Sec-Fetch-Site**: none - 요청의 출처(origin), none은 직접 입력했거나, 북마크 등에서 접근(외부 페이지 아님)
+**Sec-Fetch-Site**: none 
+- 요청의 출처(origin), none은 직접 입력했거나, 북마크 등에서 접근(외부 페이지 아님)
 
-**Sec-Fetch-Mode**: navigate - 요청의 목적, navigate는 브라우저 주소창을 통해 페이지 이동하는 요청임을 의미
+**Sec-Fetch-Mode**: navigate 
+- 요청의 목적, navigate는 브라우저 주소창을 통해 페이지 이동하는 요청임을 의미
 
-**Sec-Fetch-User**: ?1 - 유저의 명시적 동작(클릭 등)에 의해 발생한 요청인지 표시 (1? -> 유저의 명시적 동작 맞음, 뭔가 클릭하거나 입력)
+**Sec-Fetch-User**: ?1 
+- 유저의 명시적 동작(클릭 등)에 의해 발생한 요청인지 표시 (1? -> 유저의 명시적 동작 맞음, 뭔가 클릭하거나 입력)
 
-**Sec-Fetch-Dest**: document - 이 요청의 결과물이 어디에 들어갈지 알려줌, document는 최상위 html 문서라는 뜻
+**Sec-Fetch-Dest**: document 
+- 이 요청의 결과물이 어디에 들어갈지 알려줌, document는 최상위 html 문서라는 뜻
 
-**Accept-Encoding**: gzip, deflate, br, zstd - 클라이언트가 어떤 압축 방식의 응답을 받아들일 수 있는지 명시, br : Brotli, zstd : Zstandard
+**Accept-Encoding**: gzip, deflate, br, zstd 
+- 클라이언트가 어떤 압축 방식의 응답을 받아들일 수 있는지 명시, br : Brotli, zstd : Zstandard
 
-**Accept-Language**: ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7 - 클라이언트가 선호하는 언어 (한국어>영어(미국)>영어)
+**Accept-Language**: ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7 
+- 클라이언트가 선호하는 언어 (한국어>영어(미국)>영어)
 
-**Cookie**: Idea-fc96cb0e=075c23d7-a2d3-4d0f-9744-3392494e6dbb; JSESSIONID=CBA5FB79665C2D8B4718FCC0AAC3C8C7 - 클라이언트가 이전에 받은 쿠키를 서버에 다시 보냄, 여기서는 IDE 관련 쿠키와 세션 ID(JSESSIONID)
+**Cookie**: Idea-fc96cb0e=075c23d7-a2d3-4d0f-9744-3392494e6dbb; JSESSIONID=CBA5FB79665C2D8B4718FCC0AAC3C8C7 
+- 클라이언트가 이전에 받은 쿠키를 서버에 다시 보냄, 여기서는 IDE 관련 쿠키와 세션 ID(JSESSIONID)
+
 (empty line)
 
-
-
+<br>
 
 ## Concurrent 패키지
 
