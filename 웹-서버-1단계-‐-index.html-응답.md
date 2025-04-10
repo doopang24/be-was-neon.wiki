@@ -120,6 +120,42 @@ try {
 ```
 
 - 병렬 작업 결과 수집 : 여러 작업을 동시에 수행하고 결과를 한꺼번에 수집할 수 있다. 
+  - 예를 들어, 4개의 파일을 동시에 읽고, 각각의 검색 결과를 가져와서 각각 계산하고 최종 결과를 합산할 때 유용하다.
+  - ExecutorService + Callable + Future 조합을 사용한다.
+  - 예시
+```java
+ExecutorService executor = Executors.newFixedThreadPool(4);
+
+List<Callable<Integer>> tasks = List.of(
+() -> 1 + 1,
+() -> 2 + 2,
+() -> 3 + 3
+);
+
+// invokeAll 은 모든 작업을 동시에 실행하고 끝날 때까지 기다린다
+List<Future<Integer>> results = executor.invokeAll(tasks);
+
+for(Future<Integer> future : results) {
+    System.out.println("결과 : " + future.get());
+}
+
+executor.shutdown();
+```
+
+- Callable : 작업 단위를 정의한다.
+  - call() 메서드 안에서 해야 할 일을 작성한다.
+  - Runnable 의 run() 과는 다르게 반환값이 있다.
+- Future : 비동기 작업의 결과 또는 상태를 담고 있는 객체다.
+  - 실행 중인지, 취소 했는지, 결과가 나왔는지 여부를 추적할 수 있다.
+  - 아직 끝나지 않은 작업이면 .get()으로 결과를 기다리면서 받아올 수 있다.
+- invokeAll : Callable 에서 정해둔 할 일들을 한꺼번에 실행하고, 모두 끝날 때까지 기다린다.
+  - 작업 흐름은 다음과 같다.
+    1. 여러 Callable 을 병렬로 실행한다.
+    2. 모든 작업이 끝날 때까지 기다린다.
+    3. 각 Callable 에 대한 Future 를 반환한다.
+  - 내부적으로 submit()을 여러 번 호출한 것과 같다.
+  - 모든 작업이 끝날 때까지 블로킹된다.
+    - future.get() 이전에 작업 완료를 보장할 수 있다.
 
 ### Concurrent 패키지 대표 도구
 
