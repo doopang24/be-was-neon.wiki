@@ -1,12 +1,12 @@
 ## HTTP header 분석
 
-### http://localhost:8080/index.html 연결 요청하면 오는 헤더
+http://localhost:8080/index.html 연결 요청하면 오는 헤더
 
-#### request line :
+### request line :
 
 GET / HTTP/1.1  - 요청 내용
 
-#### header line :
+### header line :
 
 **Host**: localhost:8080 
 - 요청이 향하는 도메인과 포트 번호
